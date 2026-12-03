@@ -57,6 +57,7 @@
     </div>
 </div>
 @include('web.partials.home-flyers')
+@include('web.partials.mision-vision-popup')
 <section class="career-finder-band" aria-label="Buscador de carreras">
     <div class="container">
         @include('web.partials.career-finder', [
