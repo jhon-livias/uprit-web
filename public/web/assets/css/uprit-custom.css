@@ -12474,6 +12474,7 @@ body.home-bulletin-open { overflow: hidden; }
 }
 
 body:has(.mv-popup:not([hidden])) { overflow: hidden; }
+body:has(.mv-popup:not([hidden])) .home-bulletin { visibility: hidden; pointer-events: none; }
 .mv-popup { position: fixed; inset: 0; z-index: 13000; display: flex; align-items: center; justify-content: center; padding: 20px; }
 .mv-popup[hidden] { display: none; }
 .mv-popup__backdrop { position: absolute; inset: 0; background: rgba(16, 4, 8, .78); }
