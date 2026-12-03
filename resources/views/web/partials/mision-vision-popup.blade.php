@@ -20,8 +20,23 @@
         var popup = document.getElementById('mv-popup');
         if (!popup) return;
 
+        var bulletin = document.getElementById('home-bulletin');
+        var holdBulletin = function () {
+            if (!bulletin || popup.hidden || bulletin.hidden) return;
+            bulletin.hidden = true;
+            bulletin.dataset.mvDeferred = '1';
+        };
+        if (bulletin) {
+            new MutationObserver(holdBulletin).observe(bulletin, { attributes: true, attributeFilter: ['hidden'] });
+            holdBulletin();
+        }
+
         var close = function () {
             popup.hidden = true;
+            if (bulletin && bulletin.dataset.mvDeferred === '1') {
+                delete bulletin.dataset.mvDeferred;
+                bulletin.hidden = false;
+            }
         };
 
         popup.querySelectorAll('[data-mv-close]').forEach(function (button) {
